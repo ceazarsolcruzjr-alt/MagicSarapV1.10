@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LET Mastery Pro | Ultimate Collaborative Team Edition</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #030712;
+            --sidebar: rgba(17, 24, 39, 0.75);
+            --card-bg: rgba(31, 41, 55, 0.4);
+            --text-main: #f9fafb;
+            --text-sub: #9ca3af;
+            --border: rgba(255, 255, 255, 0.08);
+            --neon-blue: #00f2fe;
+            --neon-purple: #4facfe;
+            --gen-ed: #3b82f6;
+            --prof-ed: #10b981;
+            --major: #f59e0b;
+            --danger: #ef4444;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+            --radius: 16px;
+            --glass: rgba(17, 24, 39, 0.65);
+            --glow: rgba(0, 242, 254, 0.1);
+            --font-mono: 'JetBrains Mono', monospace;
+            --input-bg: rgba(0, 0, 0, 0.5);
+            --input-text: #f9fafb;
+            --min-tap: 48px;
+        }
+
+        .dark-mode {
+            --bg: #030712;
+            --sidebar: rgba(17, 24, 39, 0.75);
+            --card-bg: rgba(31, 41, 55, 0.4);
+            --text-main: #f9fafb;
+            --text-sub: #9ca3af;
+            --border: rgba(255, 255, 255, 0.08);
+            --input-bg: rgba(0, 0, 0, 0.5);
+            --input-text: #f9fafb;
+        }
+
+        .light-mode {
+            --bg: #f3f4f6;
+            --sidebar: rgba(255, 255, 255, 0.9);
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --text-main: #111827;
+            --text-sub: #4b5563;
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 15px 35px rgba(31, 41, 55, 0.08);
+            --glass: rgba(255, 255, 255, 0.9);
+            --glow: rgba(59, 130, 246, 0.04);
+            --neon-blue: #0284c7;
+            --neon-purple: #6d28d9;
+            --input-bg: rgba(255, 255, 255, 0.95);
+            --input-text: #111827;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            display: flex; 
+            min-height: 100vh; 
+            transition: background 0.3s, color 0.3s; 
+            overflow-x: hidden; 
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-sub); }
+
+        .hidden { display: none !important; }
+        
+        .glass-panel { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(24px) saturate(140%); 
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            border: 1px solid var(--border); 
+            border-radius: var(--radius); 
+            box-shadow: var(--shadow); 
+            transition: background 0.3s, border-color 0.3s, transform 0.2s; 
+        }
+
+        /* --- High-Fidelity Responsive Auth Layers --- */
+        #auth-gate { 
+            position: fixed; 
+            inset: 0; 
+            background: radial-gradient(circle at 50% 50%, #0b111e 0%, #030712 100%); 
+            z-index: 10000; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 16px; 
+        }
+        .auth-card { 
+            width: 100%; 
+            max-width: 460px; 
+            padding: 36px 28px; 
+            text-align: center; 
+            position: relative; 
+            background: #0b111e;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        .auth-toggle-group {
+            display: flex;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+        .auth-toggle-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-sub);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .auth-toggle-btn.active {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+            color: #030712;
+        }
+        .light-mode .auth-toggle-btn.active { color: white; }
+        
+        .auth-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .auth-field {
+            position: relative;
+            text-align: left;
+        }
+        .auth-field label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9ca3af;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .auth-input { 
+            width: 100%; 
+            min-height: var(--min-tap);
+            padding: 0 16px; 
+            background: rgba(0, 0, 0, 0.5); 
+            border: 1px solid var(--border); 
+            border-radius: 12px; 
+            color: #f9fafb; 
+            font-size: 15px; 
+            font-weight: 500; 
+            outline: none; 
+            transition: all 0.3s; 
+        }
+        .auth-input:focus { border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 242, 254, 0.15); }
+        .auth-error { color: var(--danger); font-size: 13px; font-weight: 700; margin-top: 12px; min-height: 18px; }
+
+        /* --- Adaptive Navigation Components --- */
+        nav { 
+            width: 280px; 
+            background: var(--sidebar); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            height: 100vh; 
+            position: fixed; 
+            padding: 32px 20px; 
+            border-right: 1px solid var(--border); 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            z-index: 999; 
+            transition: transform 0.3s ease, background 0.3s; 
+        }
+        .logo-section { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; }
+        .logo-section i { color: var(--neon-blue); font-size: 28px; filter: drop-shadow(0 0 8px var(--neon-blue)); }
+        
+        .user-status-tag { display: flex; align-items: center; gap: 12px; padding: 14px; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 14px; margin-top: 24px; }
+        .light-mode .user-status-tag { background: rgba(255,255,255,0.6); }
+        .status-dot { width: 10px; height: 10px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; }
+        
+        .nav-links { list-style: none; margin-top: 24px; flex-grow: 1; overflow-y: auto; }
+        .nav-links li { 
+            margin: 8px 0; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 14px; 
+            padding: 0 16px; 
+            min-height: var(--min-tap);
+            border-radius: var(--radius); 
+            color: var(--text-sub); 
+            font-weight: 600; 
+            font-size: 14px;
+            transition: all 0.2s ease; 
+        }
+        .nav-links li:hover { background: rgba(0, 242, 254, 0.05); color: var(--neon-blue); transform: translateX(3px); }
+        .nav-links li.active { background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue)); color: #030712; font-weight: 700; }
+        .light-mode .nav-links li.active { color: #ffffff; }
+        .nav-footer { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--border); padding-top: 16px; margin-top: auto; }
+
+        /* --- Cross-Device Unified Mobile Bottom Bar --- */
+        .mobile-nav-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background: var(--sidebar);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid var(--border);
+            z-index: 1000;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 4px;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            flex: 1;
+            height: 100%;
+            gap: 2px;
+            cursor: pointer;
+        }
+        .mobile-nav-item i { font-size: 22px; }
+        .mobile-nav-item.active { color: var(--neon-blue); }
+
+        /* --- Layout Topology Workspace --- */
+        main { margin-left: 280px; width: calc(100% - 280px); padding: 40px; min-height: 100vh; transition: all 0.3s ease; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border); gap: 16px; }
+        .header-meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .metric-badge { background: var(--sidebar); border: 1px solid var(--border); padding: 0 16px; min-height: 38px; border-radius: 30px; font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+
+        /* --- Grid Sizing Modules --- */
+        .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
+        .stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; margin-bottom: 28px; }
+        .stat-node { padding: 22px; }
+        .stat-node p { text-transform: uppercase; font-size: 11px; letter-spacing: 1px; color: var(--text-sub); font-weight: 700; }
+        .stat-node h3 { font-size: 26px; font-weight: 800; margin-top: 6px; font-family: var(--font-mono); }
+        .progress-lane { width: 100%; height: 6px; background: rgba(0,0,0,0.2); margin-top: 12px; border-radius: 3px; overflow: hidden; }
+        .light-mode .progress-lane { background: rgba(0,0,0,0.06); }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); width: 0%; transition: width 0.4s ease; }
+
+        .category-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-bottom: 32px; }
+        .matrix-card { padding: 26px; cursor: pointer; border-left: 4px solid var(--gen-ed); }
+        .matrix-card.prof { border-left-color: var(--prof-ed); }
+        .matrix-card.major { border-left-color: var(--major); }
+        .matrix-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.03); }
+        .light-mode .matrix-card:hover { background: rgba(255,255,255,0.85); }
+        .matrix-card h4 { font-size: 17px; font-weight: 800; }
+        .matrix-card p { font-size: 13px; color: var(--text-sub); margin-top: 6px; font-weight: 500; line-height: 1.4; }
+
+        .right-sidebar-panel { display: flex; flex-direction: column; gap: 24px; }
+        .widget-box { padding: 22px; }
+        .widget-box h3 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; color: var(--text-sub); }
+        
+        .leaderboard-list, .activity-stream { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .leaderboard-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(0,0,0,0.15); border-radius: 12px; border: 1px solid var(--border); }
+        .light-mode .leaderboard-item { background: rgba(255,255,255,0.5); }
+        .leaderboard-item .rank-name { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+        .leaderboard-item .count-badge { font-family: var(--font-mono); font-weight: 700; color: var(--neon-blue); font-size: 12px; background: rgba(0, 242, 254, 0.08); padding: 4px 10px; border-radius: 8px; }
+        
+        .activity-node { font-size: 13px; padding: 14px; background: rgba(0,0,0,0.08); border-left: 3px solid var(--neon-blue); border-radius: 0 10px 10px 0; line-height: 1.4; }
+        .light-mode .activity-node { background: rgba(255,255,255,0.5); }
+        .activity-node span { color: var(--text-sub); font-family: var(--font-mono); display: block; margin-top: 6px; font-size: 11px; }
+
+        .subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .subject-node { padding: 22px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease; }
+        .subject-node:hover { background: rgba(255,255,255,0.03); transform: scale(1.01); border-color: var(--neon-blue); }
+        .light-mode .subject-node:hover { background: rgba(255,255,255,0.85); }
+
+        /* --- Fluid-Responsive Recall Workspace --- */
+        .arena-canvas { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+        .viewport-3d { width: 100%; height: 380px; perspective: 1500px; cursor: pointer; position: relative; }
+        .card-rotator { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .viewport-3d.flipped .card-rotator { transform: rotateY(180deg); }
+        .face-front, .face-back { position: absolute; inset: 0; backface-visibility: hidden; padding: 36px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-radius: 24px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .face-front { background: radial-gradient(circle at top left, rgba(23, 37, 66, 0.75), rgba(11, 17, 30, 0.95)); }
+        .face-back { background: radial-gradient(circle at bottom right, rgba(17, 24, 39, 0.95), rgba(31, 41, 55, 0.85)); transform: rotateY(180deg); }
+        .light-mode .face-front, .light-mode .face-back { background: #ffffff; }
+        .card-text-space { font-size: 1.4rem; font-weight: 700; line-height: 1.5; word-break: break-word; }
+        .card-meta-strip { position: absolute; top: 22px; left: 24px; display: flex; gap: 8px; }
+        .meta-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; background: rgba(0,0,0,0.15); padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-sub); }
+        .light-mode .meta-tag { background: rgba(0,0,0,0.05); }
+        .fav-node { position: absolute; top: 20px; right: 24px; font-size: 24px; color: var(--text-sub); min-height: var(--min-tap); display: flex; align-items: center; }
+        .fav-node.active { color: #f59e0b; filter: drop-shadow(0 0 8px #f59e0b); }
+        .attribution-tag { position: absolute; bottom: 22px; left: 24px; font-size: 12px; font-weight: 600; color: var(--text-sub); display: flex; align-items: center; gap: 6px; }
+
+        .grading-dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .grade-btn { border: none; min-height: var(--min-tap); padding: 12px; border-radius: 14px; color: white; font-weight: 700; cursor: pointer; text-align: center; font-size: 13px; transition: all 0.2s; }
+        .grade-btn:hover { transform: translateY(-2px); filter: brightness(1.15); }
+        .g-forgot { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+        .g-hard { background: linear-gradient(135deg, #f59e0b, #b45309); }
+        .g-good { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .g-easy { background: linear-gradient(135deg, #10b981, #047857); }
+
+        /* --- Scalable Input Components --- */
+        .form-canvas { padding: 26px; margin-bottom: 24px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+        .input-block { display: flex; flex-direction: column; gap: 6px; }
+        .input-block label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-sub); }
+        .input-block input, .input-block select, .input-block textarea { 
+            min-height: var(--min-tap);
+            padding: 12px 16px; 
+            background: var(--input-bg); 
+            border: 1px solid var(--border); 
+            border-radius: 12px; 
+            color: var(--input-text); 
+            font-size: 15px; 
+            font-weight: 500; 
+            outline: none; 
+            transition: border-color 0.2s, background 0.3s; 
+        }
+        .input-block input:focus, .input-block select:focus, .input-block textarea:focus { border-color: var(--neon-blue); }
+        
+        .action-btn { 
+            min-height: var(--min-tap);
+            padding: 12px 26px; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center;
+            gap: 8px; 
+            color: #030712; 
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue)); 
+        }
+        .light-mode .action-btn { color: #ffffff; }
+        .action-btn:hover { opacity: 0.95; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,242,254,0.15); }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .light-mode .btn-danger { color: white; }
+
+        .flex-list { display: flex; flex-direction: column; gap: 14px; }
+        .list-card-item { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .light-mode .list-card-item { background: rgba(255,255,255,0.75); }
+        .list-card-contents { display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+        
+        .icon-trigger-btn { 
+            width: var(--min-tap); 
+            height: var(--min-tap); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 50%; 
+            background: rgba(255,255,255,0.04); 
+            border: 1px solid var(--border); 
+            color: var(--text-sub); 
+            cursor: pointer; 
+            transition: all 0.2s; 
+        }
+        .light-mode .icon-trigger-btn { background: rgba(0,0,0,0.04); }
+        .icon-trigger-btn:hover { color: var(--neon-blue); background: rgba(0,242,254,0.08); transform: scale(1.05); }
+        .icon-trigger-btn.btn-trash:hover { color: var(--danger); background: rgba(239,68,68,0.08); }
+
+        #toast-boundary { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 100000; pointer-events: none; }
+        .toast-node { pointer-events: auto; width: 340px; padding: 18px; background: rgba(11, 17, 30, 0.95); backdrop-filter: blur(16px); border: 1px solid rgba(0, 242, 254, 0.2); border-left: 4px solid var(--neon-blue); border-radius: 14px; display: flex; gap: 14px; align-items: flex-start; transform: translateX(130%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.25); color: #ffffff; }
+        .toast-node.visible { transform: translateX(0); }
+        .toast-node i { color: var(--neon-blue); font-size: 22px; }
+        .toast-msg-body h5 { font-size: 14px; font-weight: 800; margin-bottom: 2px; }
+        .toast-msg-body p { font-size: 12px; color: #9ca3af; line-height: 1.4; }
+
+        .system-matrix-table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+        .system-matrix-table th, .system-matrix-table td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+        .system-matrix-table th { font-size: 11px; text-transform: uppercase; font-weight: 800; color: var(--text-sub); letter-spacing: 0.5px; background: rgba(0,0,0,0.2); }
+        .light-mode .system-matrix-table th { background: rgba(0,0,0,0.05); }
+        .system-matrix-table td { font-size: 14px; font-weight: 600; }
+
+        .pomo-embed-panel { padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(0,0,0,0.15); border: 1px solid var(--border); }
+        .pomo-digits { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--neon-blue); }
+
+        /* --- Responsive Core Layout Constraints (iOS / Android / Desktop Mapping) --- */
+        @media (max-width: 1024px) {
+            .dash-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            nav { transform: translateX(-100%); width: 0; padding: 0; border: none; overflow: hidden; }
+            .mobile-nav-bar { display: flex; }
+            main { margin-left: 0; width: 100%; padding: 24px 16px 96px 16px; }
+            header { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+            .header-meta { width: 100%; justify-content: flex-start; }
+            .form-grid { grid-template-columns: 1fr; }
+            .grading-dock { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            #toast-boundary { left: 16px; right: 16px; bottom: 88px; }
+            .toast-node { width: 100%; }
+            .viewport-3d { height: 320px; }
+            .card-text-space { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <div id="toast-boundary"></div>
+
+    <div id="auth-gate">
+        <div class="auth-card">
+            <div class="logo-section" style="justify-content: center; font-size: 26px; margin-bottom: 20px;">
+                <i class='bx bxs-terminal'></i> <span style="color:#ffffff;">LET Mastery<span style="color:var(--neon-blue)">Pro</span></span>
+            </div>
+            
+            <div class="auth-toggle-group">
+                <button id="toggleLoginModeBtn" class="auth-toggle-btn active" onclick="switchAuthInterfaceContext('LOGIN')">Sign In</button>
+                <button id="toggleRegisterModeBtn" class="auth-toggle-btn" onclick="switchAuthInterfaceContext('REGISTER')">Create Account</button>
+            </div>
+
+            <div class="auth-input-group">
+                <div class="auth-field">
+                    <label>Account Handle Identity</label>
+                    <input type="text" id="authUsernameInput" class="auth-input" placeholder="e.g., MagicSarap">
+                </div>
+                <div class="auth-field">
+                    <label>Console Code Token</label>
+                    <input type="password" id="authPasswordInput" class="auth-input" placeholder="••••••••">
+                </div>
+            </div>
+            
+            <div id="authErrorDisplay" class="auth-error"></div>
+            
+            <button id="authExecutionActionSubmitBtn" class="action-btn" style="width:100%; margin-top:8px; border-radius:12px;" onclick="handleAuthenticationGatewayTransaction()">
+                Access Shared Cluster Engine <i class='bx bx-key'></i>
+            </button>
+        </div>
+    </div>
+
+    <nav id="sidebarPrimaryNavigationContainer">
+        <div>
+            <div class="logo-section">
+                <i class='bx bxs-layer'></i> <span>LET Mastery<span style="color:var(--neon-blue)">Team</span></span>
+            </div>
+            <div class="user-status-tag">
+                <div class="status-dot"></div>
+                <div>
+                    <div id="navUserBadge" style="font-weight: 800; font-size: 15px; letter-spacing:-0.2px;">Connecting...</div>
+                    <div id="navRoleBadge" style="font-size: 11px; color: var(--text-sub); font-weight: 700; text-transform: uppercase;">Sync Engine Node</div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li id="m-dash" class="active" onclick="routeWorkspace('dashboard')"><i class='bx bxs-grid-alt'></i> <span>Dashboard Matrix</span></li>
+                <li id="m-hub" onclick="routeWorkspace('hub')"><i class='bx bxs-direction-left'></i> <span>Study Hub Lanes</span></li>
+                <li id="m-cards" onclick="routeWorkspace('cards')"><i class='bx bxs-file-plus'></i> <span>Deck Central</span></li>
+                <li id="m-schedules" onclick="routeWorkspace('schedules')"><i class='bx bxs-calendar-event'></i> <span>Schedules</span></li>
+                <li id="m-notes" onclick="routeWorkspace('notes')"><i class='bx bxs-layer-plus'></i> <span>Shared Notebook</span></li>
+                <li id="m-admin" class="hidden" onclick="routeWorkspace('admin')"><i class='bx bxs-shield-quarter' style="color:var(--neon-blue)"></i> <span style="color:var(--neon-blue)">Admin Panel</span></li>
+            </ul>
+        </div>
+        <div class="nav-footer">
+            <div class="pomo-embed-panel glass-panel">
+                <div>
+                    <div id="pomoLabel" style="font-size:10px; font-weight:800; color:var(--text-sub); text-transform:uppercase;">POMODORO TIMELINE</div>
+                    <div id="pomoDisplayClock" class="pomo-digits">25:00</div>
+                </div>
+                <button class="icon-trigger-btn" id="pomoTriggerBtn" onclick="togglePomodoroEngine()"><i class='bx bx-play'></i></button>
+            </div>
+            <div class="pomo-embed-panel glass-panel" style="background:transparent; padding:8px;">
+                <div style="font-size:12px; font-weight:700; color:var(--text-sub);"><i class='bx bx-music'></i> Focus Stream</div>
+                <button class="icon-trigger-btn" style="width:34px; height:34px;" onclick="toggleAudioStream()"><i class='bx bx-volume-mute' id="audioTrackIco"></i></button>
+                <audio id="audioRuntimeStream" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+            </div>
+            <div style="cursor:pointer; min-height:38px; color: var(--text-sub); display:flex; align-items:center; justify-content:center; gap:8px; font-weight:700; font-size:14px;" onclick="toggleThemeConfiguration()">
+                <i class='bx bxs-moon' id="themeToggleIco"></i> <span id="themeToggleLbl">Light Framework</span>
+            </div>
+            <div style="cursor:pointer; min-height:38px; color: var(--danger); display:flex; align-items:center; justify-content:center; gap:8px; font-weight:700; font-size:14px;" onclick="executeSessionLogout()">
+                <i class='bx bx-power-off'></i> <span>Exit Console</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav-bar">
+        <div class="mobile-nav-item active" id="mb-dash" onclick="routeWorkspace('dashboard')">
+            <i class='bx bxs-grid-alt'></i><span>Dash</span>
+        </div>
+        <div class="mobile-nav-item" id="mb-hub" onclick="routeWorkspace('hub')">
+            <i class='bx bxs-direction-left'></i><span>Hub</span>
+        </div>
+        <div class="mobile-nav-item" id="mb-cards" onclick="routeWorkspace('cards')">
+            <i class='bx bxs-file-plus'></i><span>Deck</span>
+        </div>
+        <div class="mobile-nav-item" id="mb-schedules" onclick="routeWorkspace('schedules')">
+            <i class='bx bxs-calendar-event'></i><span>Sched</span>
+        </div>
+        <div class="mobile-nav-item" id="mb-notes" onclick="routeWorkspace('notes')">
+            <i class='bx bxs-layer-plus'></i><span>Notes</span>
+        </div>
+    </div>
+
+    <main>
+        <header>
+            <div>
+                <h1 id="workspaceMainHeaderTitle" style="font-size:26px; font-weight:800; letter-spacing:-0.5px;">Dashboard Matrix</h1>
+                <p id="workspaceMainHeaderDesc" style="color: var(--text-sub); font-size: 14px; margin-top: 4px; font-weight: 500;">Shared Team Repository and Private Spaced Repetition Engine.</p>
+            </div>
+            <div class="header-meta">
+                <div class="metric-badge"><i class='bx bxs-zap' style="color:#f59e0b;"></i> Streak: <span id="userStreakValue">0</span> Days</div>
+                <div class="metric-badge"><i class='bx bxs-time-five' style="color:var(--neon-blue)"></i> Runtime: <span id="sessionTimerDisplayClock">00:00</span></div>
+            </div>
+        </header>
+
+        <div id="workspaceRootHook"></div>
+    </main>
+
+    <script>
+        const SYSTEM_DEFAULT_CURRICULUMS = {
+            "General Education": ["English", "Filipino", "Mathematics", "Science", "Social Science", "Current Events", "Information Technology"],
+            "Professional Education": ["Principles of Teaching", "Assessment of Learning", "Curriculum Development", "Child and Adolescent Development", "Teaching Profession"],
+            "Major Subjects": ["Electrical Technology", "Electronic Products Assembly and Servicing (EPAS)", "Electrical Installation and Maintenance (EIM)", "TLE (Technology and Livelihood Education)"]
+        };
+
+        const BIBLE_VERSES_POOL = [
+            { txt: "I can do all things through Christ who strengthens me.", ref: "Philippians 4:13" },
+            { txt: "Commit your actions to the Lord, and your plans will succeed.", ref: "Proverbs 16:3" },
+            { txt: "Be strong and courageous. Do not be afraid; do not be discouraged.", ref: "Joshua 1:9" }
+        ];
+
+        let systemState = {
+            globalDeck: [],
+            userProfiles: {}, // Holds reactive account information matrices
+            schedules: [],
+            notes: [],
+            announcements: [],
+            activityLogs: [],
+            curriculumRegistry: {}, 
+            allowedUsers: ["MagicSarap"], // Legacy verification layer integration
+            lastUpdatedTimestamp: 0
+        };
+
+        let activeClientSession = {
+            currentUser: null,
+            activeWorkspace: 'dashboard',
+            selectedCategory: null,
+            selectedSubject: null,
+            activeDeckPointer: 0,
+            activeDeckStack: [],
+            arenaFlipped: false,
+            arenaShuffle: false,
+            searchToken: "",
+            currentAuthContext: "LOGIN"
+        };
+
+        let pomoState = { minutes: 25, seconds: 0, intervalInstance: null, activeMode: 'work' };
+        let globalSessionTimerClock = 0;
+
+        // Symmetric Cross-Device Broadcasting Endpoints 
+        const REALTIME_RELAY_URL = "https://api.pubnub.com/v2/history/sub-key/sub-c-5f80ae4e-8681-11e4-8022-02ee2ddab7fe/channel/let-mastery-pro-sync/count/1";
+        const PUBLISH_RELAY_URL = "https://api.pubnub.com/publish/pub-c-4fa68297-f5da-48eb-bfbf-f49c5e5f5f3e/sub-c-5f80ae4e-8681-11e4-8022-02ee2ddab7fe/0/let-mastery-pro-sync/0";
+
+        window.onload = function() {
+            bootstrapSyncStorageData();
+            initializeThemeStateEngine();
+            startGlobalSessionTrackingClock();
+            initializeCrossDeviceNetworkListener();
+            checkActiveSessionStatePersistence();
+        };
+
+        function bootstrapSyncStorageData() {
+            if(!localStorage.getItem('LMP_TEAM_SHARED_DB_v4')) {
+                // Initialize clean architectural state arrays
+                systemState.globalDeck = [
+                    { id: 101, creator: "MagicSarap", cat: "Professional Education", subject: "Principles of Teaching", q: "What gamified jigsaw block strategy integrates architectural puzzle manipulation into TLE reinforcement matrices?", a: "TEACHtris Strategy Configuration Architecture", diff: "Hard" },
+                    { id: 102, creator: "MagicSarap", cat: "Major Subjects", subject: "Electrical Technology", q: "What basic vector formula calculates total current values inside pure resistive circuits across a parallel load loop network?", a: "Ohm's Law Array Extension: I_total = V / R_total", diff: "Easy" }
+                ];
+                systemState.announcements = [{ id: 1, author: "System Node", body: "Licensure core configuration channels initialized.", date: new Date().toLocaleDateString() }];
+                systemState.schedules = [{ id: 1, title: "System Operational Alignment Framework Initialization", date: "2026-06-15" }];
+                systemState.notes = [{ id: 1, author: "MagicSarap", title: "Piaget Cognitive Summary Node", body: "1. Sensorimotor (0-2y)\n2. Preoperational (2-7y)", date: new Date().toLocaleDateString() }];
+                systemState.activityLogs = [{ text: "Master dynamic memory ledger created seamlessly.", time: new Date().toLocaleTimeString() }];
+                systemState.curriculumRegistry = JSON.parse(JSON.stringify(SYSTEM_DEFAULT_CURRICULUMS));
+                systemState.userProfiles = {
+                    "magicsarap": { username: "MagicSarap", pass: "admin123", streak: 1, lastActiveDay: new Date().toDateString(), completedFlipsCount: 0, cardSrmProgressData: {}, dailyMissionsCount: 0, role: "Master Admin Console" }
+                };
+                systemState.lastUpdatedTimestamp = Date.now();
+                commitStatePersistenceSync(true);
+            } else {
+                systemState = JSON.parse(localStorage.getItem('LMP_TEAM_SHARED_DB_v4'));
+                commitStatePersistenceSync(true);
+            }
+        }
+
+        function commitStatePersistenceSync(skipNetworkBroadcast = false) {
+            if (!skipNetworkBroadcast) {
+                systemState.lastUpdatedTimestamp = Date.now();
+            }
+            localStorage.setItem('LMP_TEAM_SHARED_DB_v4', JSON.stringify(systemState));
+            localStorage.setItem('LMP_CROSS_TAB_SIGNAL_BUS', Date.now().toString());
+
+            if (!skipNetworkBroadcast) {
+                fetch(PUBLISH_RELAY_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(systemState)
+                }).catch(() => console.log("Network state buffering. Offline data pipeline safe."));
+            }
+        }
+
+        function initializeCrossDeviceNetworkListener() {
+            setInterval(() => {
+                fetch(REALTIME_RELAY_URL)
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data[0] && data[0].message) {
+                        let remoteState = data[0].message;
+                        if (remoteState && remoteState.lastUpdatedTimestamp > systemState.lastUpdatedTimestamp) {
+                            systemState = remoteState;
+                            localStorage.setItem('LMP_TEAM_SHARED_DB_v4', JSON.stringify(systemState));
+                            if(activeClientSession.currentUser) {
+                                refreshWorkspaceUI();
+                            }
+                        }
+                    }
+                }).catch(() => {});
+            }, 3000); // Strict 3-second network polling sync
+        }
+
+        window.addEventListener('storage', function(e) {
+            if(e.key === 'LMP_CROSS_TAB_SIGNAL_BUS') {
+                systemState = JSON.parse(localStorage.getItem('LMP_TEAM_SHARED_DB_v4'));
+                if(activeClientSession.currentUser) {
+                    refreshWorkspaceUI();
+                }
+            }
+        });
+
+        /* --- High-Security Session Matrix Management Processing --- */
+        function switchAuthInterfaceContext(context) {
+            activeClientSession.currentAuthContext = context;
+            document.getElementById('toggleLoginModeBtn').classList.toggle('active', context === 'LOGIN');
+            document.getElementById('toggleRegisterModeBtn').classList.toggle('active', context === 'REGISTER');
+            document.getElementById('authExecutionActionSubmitBtn').innerHTML = context === 'LOGIN' ? 
+                `Access Shared Cluster Engine <i class='bx bx-key'></i>` : `Register New Cluster Profile <i class='bx bx-user-plus'></i>`;
+            document.getElementById('authErrorDisplay').innerText = "";
+        }
+
+        function handleAuthenticationGatewayTransaction() {
+            let userRaw = document.getElementById('authUsernameInput').value.trim();
+            let passRaw = document.getElementById('authPasswordInput').value;
+            let errorDisplay = document.getElementById('authErrorDisplay');
+
+            if(!userRaw || !passRaw) {
+                errorDisplay.innerText = "Error: Input variables parameters cannot match null signatures.";
+                return;
+            }
+
+            let userKey = userRaw.toLowerCase();
+
+            if(activeClientSession.currentAuthContext === 'LOGIN') {
+                if(systemState.userProfiles[userKey] && systemState.userProfiles[userKey].pass === passRaw) {
+                    completeConsoleDeployment(systemState.userProfiles[userKey].username);
+                } else {
+                    errorDisplay.innerText = "Security Authorization Rejected: Invalid identity handle or credentials.";
+                }
+            } else {
+                if(systemState.userProfiles[userKey]) {
+                    errorDisplay.innerText = "Collision Warning: Profile identity exists inside network registry.";
+                } else {
+                    systemState.userProfiles[userKey] = {
+                        username: userRaw,
+                        pass: passRaw,
+                        streak: 1,
+                        lastActiveDay: new Date().toDateString(),
+                        completedFlipsCount: 0,
+                        cardSrmProgressData: {},
+                        dailyMissionsCount: 0,
+                        role: "Standard Team Member"
+                    };
+                    systemState.activityLogs.push({ text: `New user identity profile [ ${userRaw} ] provisioned.`, time: new Date().toLocaleTimeString() });
+                    commitStatePersistenceSync();
+                    completeConsoleDeployment(userRaw);
+                }
+            }
+        }
+
+        function checkActiveSessionStatePersistence() {
+            let savedUser = localStorage.getItem('LMP_ACTIVE_SESSION_USER');
+            if(savedUser && systemState.userProfiles[savedUser.toLowerCase()]) {
+                completeConsoleDeployment(systemState.userProfiles[savedUser.toLowerCase()].username);
+            }
+        }
+
+        function completeConsoleDeployment(username) {
+            activeClientSession.currentUser = username;
+            localStorage.setItem('LMP_ACTIVE_SESSION_USER', username);
+            
+            let userKey = username.toLowerCase();
+            let prof = systemState.userProfiles[userKey];
+            
+            calculatePersonalStreakTrackingMatrix(userKey);
+
+            document.getElementById('navUserBadge').innerText = prof.username;
+            document.getElementById('navRoleBadge').innerText = prof.role;
+            
+            if(prof.role === "Master Admin Console") {
+                document.getElementById('m-admin').classList.remove('hidden');
+            } else {
+                document.getElementById('m-admin').classList.add('hidden');
+            }
+
+            let gate = document.getElementById('auth-gate');
+            gate.style.opacity = '0';
+            gate.style.transition = 'opacity 0.3s ease';
+            setTimeout(() => gate.classList.add('hidden'), 300);
+
+            spawnToastNotification("Terminal Synced", `Secure node linked for account [ ${prof.username} ].`, 'bxs-lock-open-alt');
+            routeWorkspace('dashboard');
+        }
+
+        function calculatePersonalStreakTrackingMatrix(userKey) {
+            let prof = systemState.userProfiles[userKey];
+            let todayStr = new Date().toDateString();
+            
+            if(prof.lastActiveDay) {
+                let diffTime = Math.abs(new Date(todayStr) - new Date(prof.lastActiveDay));
+                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                if(diffDays === 1) prof.streak++;
+                else if(diffDays > 1) prof.streak = 1;
+            } else {
+                prof.streak = 1;
+            }
+            prof.lastActiveDay = todayStr;
+            document.getElementById('userStreakValue').innerText = prof.streak;
+            commitStatePersistenceSync();
+        }
+
+        function executeSessionLogout() {
+            localStorage.removeItem('LMP_ACTIVE_SESSION_USER');
+            activeClientSession.currentUser = null;
+            document.getElementById('authUsernameInput').value = "";
+            document.getElementById('authPasswordInput').value = "";
+            document.getElementById('auth-gate').classList.remove('hidden');
+            document.getElementById('auth-gate').style.opacity = '1';
+        }
+
+        /* --- Structural Routing State Machines --- */
+        function routeWorkspace(target, args = {}) {
+            activeClientSession.activeWorkspace = target;
+            document.querySelectorAll('.nav-links li').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll('.mobile-nav-bar .mobile-nav-item').forEach(m => m.classList.remove('active'));
+            
+            let titleNode = document.getElementById('workspaceMainHeaderTitle');
+            let descNode = document.getElementById('workspaceMainHeaderDesc');
+            let rootNode = document.getElementById('workspaceRootHook');
+
+            let mapIds = {'dashboard': 'dash', 'hub': 'hub', 'cards': 'cards', 'schedules': 'schedules', 'notes': 'notes', 'admin': 'admin'};
+            let activeId = mapIds[target] || 'hub';
+
+            let dNode = document.getElementById(`m-${activeId}`);
+            if(dNode) dNode.classList.add('active');
+            let mNode = document.getElementById(`mb-${activeId}`);
+            if(mNode) mNode.classList.add('active');
+
+            switch(target) {
+                case 'dashboard':
+                    titleNode.innerText = "Dashboard Performance Center";
+                    descNode.innerText = "Consolidated global metrics vectors, core activities, and mission statistics tracking modules.";
+                    renderDashboardView(rootNode);
+                    break;
+                case 'hub':
+                    titleNode.innerText = "Study Hub Matrix Core";
+                    descNode.innerText = "Isolate deep conceptual domains groupings to execute structural memory paths training.";
+                    renderHubView(rootNode);
+                    break;
+                case 'subjectsList':
+                    activeClientSession.selectedCategory = args.category;
+                    titleNode.innerText = `${args.category} Curriculum Tracks`;
+                    descNode.innerText = "Map customized subject specialization parameters pipelines.";
+                    renderSubjectsListView(rootNode, args.category);
+                    break;
+                case 'arena':
+                    activeClientSession.selectedSubject = args.subject;
+                    activeClientSession.activeDeckPointer = 0;
+                    activeClientSession.arenaFlipped = false;
+                    titleNode.innerText = `Active Recall Arena: ${args.subject}`;
+                    descNode.innerText = "Adaptive Spaced Repetition sequencing validation layers initialized seamlessly.";
+                    compileIndependentPersonalSrmStack(args.subject);
+                    renderArenaView(rootNode);
+                    break;
+                case 'cards':
+                    titleNode.innerText = "Centralized Flashcard Repository Engine";
+                    descNode.innerText = "Contribute focus components to the persistent collaborative global deck cluster database.";
+                    renderContributeCardsView(rootNode);
+                    break;
+                case 'schedules':
+                    titleNode.innerText = "Schedules & Lifecycle Matrix";
+                    descNode.innerText = "Consolidated timeline milestones tracking parameter boundaries.";
+                    renderSchedulesView(rootNode);
+                    break;
+                case 'notes':
+                    titleNode.innerText = "Shared Conceptual Notebook Terminal";
+                    descNode.innerText = "Asynchronous open text repository compilation workspace.";
+                    renderNotesView(rootNode);
+                    break;
+                case 'admin':
+                    titleNode.innerText = "Master Control Operations Deck";
+                    descNode.innerText = "Restricted administrative structural variables modifications interface panel.";
+                    renderAdminPanelWorkspaceView(rootNode);
+                    break;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function refreshWorkspaceUI() {
+            routeWorkspace(activeClientSession.activeWorkspace, {
+                category: activeClientSession.selectedCategory,
+                subject: activeClientSession.selectedSubject
+            });
+        }
+
+        /* --- Dynamic Render Interface Blueprints --- */
+        function renderDashboardView(target) {
+            let userKey = (activeClientSession.currentUser || "MagicSarap").toLowerCase();
+            let prof = systemState.userProfiles[userKey] || { dailyMissionsCount: 0, cardSrmProgressData: {} };
+            
+            let totalCardsCount = systemState.globalDeck.length;
+            let dueSrmCardsCount = 0;
+            
+            systemState.globalDeck.forEach(c => {
+                let cardProg = prof.cardSrmProgressData[c.id];
+                if(!cardProg || new Date(cardProg.nextReview) <= new Date()) dueSrmCardsCount++;
+            });
+
+            let currentDailyTargetProgressValue = Math.min((prof.dailyMissionsCount / 20) * 100, 100);
+            let verse = BIBLE_VERSES_POOL[Math.floor(Date.now() / 86400000) % BIBLE_VERSES_POOL.length];
+
+            let actionsListHTML = systemState.activityLogs.slice(-4).reverse().map(l => `
+                <div class="activity-node">
+                    <div>${escapeStringOutputMarkup(l.text)}</div>
+                    <span>${l.time}</span>
+                </div>
+            `).join('');
+
+            let rankingsListHTML = Object.values(systemState.userProfiles)
+                .sort((a,b) => Object.keys(b.cardSrmProgressData).length - Object.keys(a.cardSrmProgressData).length)
+                .slice(0, 5).map(u => `
+                    <li class="leaderboard-item">
+                        <div class="rank-name"><i class='bx bxs-user-circle' style="color:var(--neon-blue)"></i> ${u.username}</div>
+                        <div class="count-badge">${u.role === 'Master Admin Console'?'Root':u.role}</div>
+                    </li>
+                `).join('');
+
+            target.innerHTML = `
+                <div class="dash-grid">
+                    <div>
+                        <div class="stats-strip">
+                            <div class="stat-node glass-panel">
+                                <p>Daily Target Run</p>
+                                <h3>${prof.dailyMissionsCount} / 20</h3>
+                                <div class="progress-lane"><div class="progress-fill" style="width:${currentDailyTargetProgressValue}%"></div></div>
+                            </div>
+                            <div class="stat-node glass-panel">
+                                <p>SRS Queue Due</p>
+                                <h3 style="color:${dueSrmCardsCount > 0 ? 'var(--neon-blue)' : 'var(--text-main)'}">${dueSrmCardsCount} Tasks</h3>
+                            </div>
+                            <div class="stat-node glass-panel">
+                                <p>Global Pool Sizes</p>
+                                <h3>${totalCardsCount} Cards</h3>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel" style="padding:24px; margin-bottom:28px; border-left:4px solid var(--neon-blue); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03), transparent);">
+                            <div style="font-size:11px; font-weight:800; color:var(--neon-blue); letter-spacing:1px; margin-bottom:8px; text-transform:uppercase;"><i class='bx bxs-quote-left'></i> Scriptural Fortitude Anchor</div>
+                            <p style="font-style:italic; font-size:16px; font-weight:600; line-height:1.5; color:var(--text-main)">“${verse.txt}”</p>
+                            <span style="display:block; margin-top:6px; font-weight:800; font-size:12px; color:var(--text-sub)">— ${verse.ref}</span>
+                        </div>
+
+                        <h3 style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:16px;">Curriculum Cluster Matrix</h3>
+                        <div class="category-matrix">
+                            <div class="matrix-card glass-panel" onclick="routeWorkspace('subjectsList', {category: 'General Education'})">
+                                <h4>General Education</h4><p>Core Curriculum Vectors Stack</p>
+                            </div>
+                            <div class="matrix-card glass-panel prof" onclick="routeWorkspace('subjectsList', {category: 'Professional Education'})">
+                                <h4>Professional Education</h4><p>Pedagogical Theory Application Matrices</p>
+                            </div>
+                            <div class="matrix-card glass-panel major" onclick="routeWorkspace('subjectsList', {category: 'Major Subjects'})">
+                                <h4>Major Subjects</h4><p>Technical Specialization Domains Lanes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-sidebar-panel">
+                        <div class="widget-box glass-panel">
+                            <h3><i class='bx bxs-trophy' style="color:#f59e0b"></i> Active Registry Cohort</h3>
+                            <ul class="leaderboard-list">${rankingsListHTML}</ul>
+                        </div>
+                        <div class="widget-box glass-panel">
+                            <h3><i class='bx bxs-bolt-circle' style="color:var(--neon-blue)"></i> Live Event Stream Buffer</h3>
+                            <div class="activity-stream">${actionsListHTML || '<p style="color:var(--text-sub); font-size:13px;">No events recorded in sequence.</p>'}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHubView(target) {
+            target.innerHTML = `
+                <div class="category-matrix" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                    <div class="matrix-card glass-panel" style="padding:32px;" onclick="routeWorkspace('subjectsList', {category: 'General Education'})">
+                        <h4 style="font-size:20px; margin-bottom:8px;">General Education</h4><p>Foundational syllabus modules assessment configurations registry.</p>
+                    </div>
+                    <div class="matrix-card glass-panel prof" style="padding:32px;" onclick="routeWorkspace('subjectsList', {category: 'Professional Education'})">
+                        <h4 style="font-size:20px; margin-bottom:8px;">Professional Education</h4><p>Instructional design metrics and pedagogical core paradigms tracking pathways.</p>
+                    </div>
+                    <div class="matrix-card glass-panel major" style="padding:32px;" onclick="routeWorkspace('subjectsList', {category: 'Major Subjects'})">
+                        <h4 style="font-size:20px; margin-bottom:8px;">Major Subjects</h4><p>Specialization domain mechanics data tracking models.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSubjectsListView(target, category) {
+            let subjectsArray = systemState.curriculumRegistry[category] || [];
+            let htmlPayloadString = `
+                <div style="margin-bottom:24px;">
+                    <button class="action-btn" style="background:var(--sidebar); border:1px solid var(--border); color:var(--text-main);" onclick="routeWorkspace('hub')">
+                        <i class='bx bx-chevron-left'></i> Return to Domains Matrix Selection
+                    </button>
+                </div>
+                <div class="subject-grid">
+            `;
+
+            let userKey = (activeClientSession.currentUser || "MagicSarap").toLowerCase();
+            let userProf = systemState.userProfiles[userKey] || { cardSrmProgressData: {} };
+
+            subjectsArray.forEach(s => {
+                let totalCardsCount = systemState.globalDeck.filter(c => c.subject === s).length;
+                let dueCardsCount = systemState.globalDeck.filter(c => {
+                    if (c.subject !== s) return false;
+                    let prog = userProf.cardSrmProgressData[c.id];
+                    return (!prog || new Date(prog.nextReview) <= new Date());
+                }).length;
+
+                htmlPayloadString += `
+                    <div class="subject-node glass-panel" onclick="routeWorkspace('arena', {subject: '${s.replace(/'/g, "\\'")}'})">
+                        <div style="flex-grow: 1; padding-right: 12px;">
+                            <h4 style="font-size:16px; font-weight:800;">${s}</h4>
+                            <p style="font-size:13px; color:var(--text-sub); font-weight:600; margin-top:6px;">
+                                Status: <span style="color:${dueCardsCount>0?'var(--danger)':'var(--prof-ed)'}">${dueCardsCount} Due Tasks</span> / ${totalCardsCount} Total Nodes
+                            </p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <i class='bx bx-chevrons-right' style="font-size:22px; color:var(--neon-blue)"></i>
+                        </div>
+                    </div>
+                `;
+            });
+
+            htmlPayloadString += `</div>`;
+            target.innerHTML = htmlPayloadString;
+        }
+
+        function compileIndependentPersonalSrmStack(subject) {
+            let userKey = (activeClientSession.currentUser || "MagicSarap").toLowerCase();
+            let prof = systemState.userProfiles[userKey] || { cardSrmProgressData: {} };
+            
+            let allMatchedSubjectCards = systemState.globalDeck.filter(c => c.subject === subject);
+            let dueStack = allMatchedSubjectCards.filter(c => {
+                let prog = prof.cardSrmProgressData[c.id];
+                return (!prog || new Date(prog.nextReview) <= new Date());
+            });
+
+            activeClientSession.activeDeckStack = dueStack.length > 0 ? dueStack : allMatchedSubjectCards;
+            if(activeClientSession.arenaShuffle) {
+                activeClientSession.activeDeckStack.sort(() => Math.random() - 0.5);
+            }
+        }
+
+        function renderArenaView(target) {
+            let stack = activeClientSession.activeDeckStack;
+            let ptr = activeClientSession.activeDeckPointer;
+
+            if(stack.length === 0) {
+                target.innerHTML = `
+                    <div style="text-align:center; padding:56px 24px;" class="glass-panel">
+                        <i class='bx bx-badge-check' style="font-size:4rem; color:var(--prof-ed); display:block; margin-bottom:16px;"></i>
+                        <h3 style="font-size:20px; font-weight:800;">Conceptual Node Vector Clear</h3>
+                        <p style="color:var(--text-sub); font-size:14px; margin-top:6px;">No card profiles require urgent repetition tracking review matching this focus.</p>
+                        <button class="action-btn" style="margin-top:24px;" onclick="routeWorkspace('cards')">+ Inject Focus Memory Element</button>
+                    </div>
+                `;
+                return;
+            }
+
+            let card = stack[ptr];
+            let userKey = (activeClientSession.currentUser || "MagicSarap").toLowerCase();
+            let prof = systemState.userProfiles[userKey] || { cardSrmProgressData: {} };
+            let isFavorite = prof.cardSrmProgressData[card.id]?.favorite || false;
+
+            target.innerHTML = `
+                <div class="arena-canvas">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                        <button class="action-btn" style="background:var(--sidebar); border:1px solid var(--border); color:var(--text-main);" onclick="routeWorkspace('subjectsList', {category: activeClientSession.selectedCategory})">
+                            <i class='bx bx-left-arrow-alt'></i> Back to Focus Node Tracks
+                        </button>
+                        <button class="action-btn" style="background:var(--sidebar); border:1px solid var(--border); color:var(--text-main);" onclick="toggleArenaShuffleExecutionMode()">
+                            <i class='bx bx-shuffle' style="${activeClientSession.arenaShuffle ? 'color:var(--neon-blue)':''}"></i> Shuffle Stack
+                        </button>
+                    </div>
+
+                    <div class="viewport-3d ${activeClientSession.arenaFlipped ? 'flipped':''}" id="flashcardViewportStageNode" onclick="executeCardViewportRotationFlipTrigger()">
+                        <div class="card-rotator">
+                            <div class="face-front">
+                                <div class="card-meta-strip">
+                                    <span class="meta-tag" style="border-color:var(--neon-blue); color:var(--neon-blue);">${card.cat}</span>
+                                    <span class="meta-tag">${card.diff}</span>
+                                </div>
+                                <div class="fav-node" onclick="executeTogglePersonalCardFaveAnchor(event, ${card.id})">
+                                    <i class='bx ${isFavorite ? 'bxs-star active':'bx-star'}' style="font-size:24px; cursor:pointer;"></i>
+                                </div>
+                                <div class="card-text-space">${escapeStringOutputMarkup(card.q)}</div>
+                                <div class="attribution-tag"><i class='bx bx-user-pin'></i> Author: <b>${card.creator}</b></div>
+                                <p style="position:absolute; bottom:22px; right:24px; font-size:11px; font-weight:800; color:var(--text-sub);">[ TAP TO VERIFY RESPONSE KEY ]</p>
+                            </div>
+                            <div class="face-back">
+                                <div style="font-size:11px; font-weight:800; color:var(--neon-blue); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;"><i class='bx bx-check-shield'></i> System Verification Key Model</div>
+                                <div class="card-text-space" style="color: var(--neon-blue); font-size:1.55rem;">${escapeStringOutputMarkup(card.a)}</div>
+                                <p style="position:absolute; bottom:22px; right:24px; font-size:11px; font-weight:800; color:var(--text-sub);">[ TAP TO FLIP FOCUS INVERSION ]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="arenaAnkiGradingDockControlBlock" style="visibility:${activeClientSession.arenaFlipped?'visible':'hidden'}; opacity:${activeClientSession.arenaFlipped?'1':'0'}; transition:all 0.2s;">
+                        <div class="grading-dock">
+                            <button class="grade-btn g-forgot" onclick="processCardLogarithmicSrmSchedulingEvaluation(${card.id}, 0)">Forgot (0)</button>
+                            <button class="grade-btn g-hard" onclick="processCardLogarithmicSrmSchedulingEvaluation(${card.id}, 2)">Hard (2)</button>
+                            <button class="grade-btn g-good" onclick="processCardLogarithmicSrmSchedulingEvaluation(${card.id}, 4)">Good (4)</button>
+                            <button class="grade-btn g-easy" onclick="processCardLogarithmicSrmSchedulingEvaluation(${card.id}, 5)">Easy (5)</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                        <button class="action-btn" style="background:var(--sidebar); border:1px solid var(--border); color:var(--text-main); flex:1;" onclick="shiftManualArenaPointerPointerValue(-1)"><i class='bx bx-chevron-left'></i> Previous</button>
+                        <div style="font-size:12px; font-weight:700; color:var(--text-sub); font-family:var(--font-mono); white-space:nowrap;">STACK INDEX: ${ptr + 1} / ${stack.length}</div>
+                        <button class="action-btn" style="background:var(--sidebar); border:1px solid var(--border); color:var(--text-main); flex:1;" onclick="shiftManualArenaPointerPointerValue(1)">Advance Shift <i class='bx bx-chevron-right'></i></button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function executeCardViewportRotationFlipTrigger() {
+            activeClientSession.arenaFlipped = !activeClientSession.arenaFlipped;
+            let dock = document.getElementById('arenaAnkiGradingDockControlBlock');
+            let stage = document.getElementById('flashcardViewportStageNode');
+            if(!dock || !stage) return;
+            
+            if(activeClientSession.arenaFlipped) {
+                stage.classList.add('flipped');
+                dock.style.visibility = "visible";
+                dock.style.opacity = "1";
+            } else {
+                stage.classList.remove('flipped');
+                dock.style.visibility = "hidden";
+                dock.style.opacity = "0";
+            }
+        }
+
+        function shiftManualArenaPointerPointerValue(direction) {
+            let len = activeClientSession.activeDeckStack.length;
+            if (len === 0) return;
+            activeClientSession.activeDeckPointer += direction;
+            if(activeClientSession.activeDeckPointer >= len) activeClientSession.activeDeckPointer = 0;
+            if(activeClientSession.activeDeckPointer < 0) activeClientSession.activeDeckPointer = len - 1;
+            activeClientSession.arenaFlipped = false;
+            renderArenaView(document.getElementById('workspaceRootHook'));
+        }
+
+        function toggleArenaShuffleExecutionMode() {
+            activeClientSession.arenaShuffle = !activeClientSession.arenaShuffle;
+            compileIndependentPersonalSrmStack(activeClientSession.selectedSubject);
+            activeClientSession.activeDeckPointer = 0;
+            activeClientSession.arenaFlipped = false;
+            renderArenaView(document.getElementById('workspaceRootHook'));
+        }
+
+        function executeTogglePersonalCardFaveAnchor(event, cardId) {
+            event.stopPropagation();
+            let userKey = (activeClientSession.currentUser || "MagicSarap").toLowerCase();
+            let prof = systemState.userProfiles[userKey];
+            
+            if(!prof.cardSrmProgressData[cardId]) {
+                prof.cardSrmProgressData[cardId] = { repetitions: 0, interval: 0, easeFactor: 2.5, nextReview: new Date().toISOString(), favorite: false };
+            }
+            prof.cardSrmProgressData[cardId].favorite = !prof.cardSrmProgressData[cardId].favorite;
+            commitStatePersistenceSync();
+            renderArenaView(document.getElementById('workspaceRootHook'));
+        }
+
+        function processCardLogarithmicSrmSchedulingEvaluation(cardId, score) {
+            let userKey = (activeClientSession.currentUser || "MagicSarap").toLowerCase();
+            let prof = systemState.userProfiles[userKey];
+
+            if(!prof.cardSrmProgressData[cardId]) {
+                prof.cardSrmProgressData[cardId] = { repetitions: 0, interval: 0, easeFactor: 2.5, nextReview: new Date().toISOString(), favorite: false };
+            }
+
+            let dataObj = prof.cardSrmProgressData[cardId];
+            if(score < 3) {
+                dataObj.repetitions = 0;
+                dataObj.interval = 1;
+            } else {
+                if(dataObj.repetitions === 0) dataObj.interval = 1;
+                else if(dataObj.repetitions === 1) dataObj.interval = 4;
+                else dataObj.interval = Math.ceil(dataObj.interval * dataObj.easeFactor);
+                dataObj.repetitions++;
+            }
+
+            dataObj.easeFactor = dataObj.easeFactor + (0.1 - (5 - score) * (0.08 + (5 - score) * 0.02));
+            if(dataObj.easeFactor < 1.3) dataObj.easeFactor = 1.3;
+
+            let dateHorizon = new Date();
+            dateHorizon.setDate(dateHorizon.getDate() + dataObj.interval);
+            dataObj.nextReview = dateHorizon.toISOString();
+
+            prof.dailyMissionsCount++;
+            prof.completedFlipsCount++;
+            
+            commitStatePersistenceSync();
+            spawnToastNotification("Interval Fixed", `Next check sequence configured at: ${dataObj.interval} Days.`, 'bxs-badge-check');
+
+            activeClientSession.activeDeckStack.splice(activeClientSession.activeDeckPointer, 1);
+            if(activeClientSession.activeDeckStack.length === 0) {
+                spawnToastNotification("Module Complete", "All items reviewed successfully.", 'bx-award');
+                routeWorkspace('dashboard');
+            } else {
+                if(activeClientSession.activeDeckPointer >= activeClientSession.activeDeckStack.length) activeClientSession.activeDeckPointer = 0;
+                activeClientSession.arenaFlipped = false;
+                renderArenaView(document.getElementById('workspaceRootHook'));
+            }
+        }
+
+        function renderContributeCardsView(target) {
+            let categoryOptionsHTML = Object.keys(systemState.curriculumRegistry).map(c => `<option value="${c}">${c}</option>`).join('');
+            let compiledFilteredSourceDeckArray = systemState.globalDeck.filter(c => {
+                if(activeClientSession.searchToken) {
+                    let token = activeClientSession.searchToken.toLowerCase();
+                    return (c.q.toLowerCase().includes(token) || c.a.toLowerCase().includes(token) || c.subject.toLowerCase().includes(token));
+                }
+                return true;
+            });
+
+            let sharedDeckItemsListHTML = compiledFilteredSourceDeckArray.map(c => `
+                <div class="list-card-item glass-panel">
+                    <div class="list-card-contents">
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <span class="meta-tag" style="color:var(--neon-blue); border-color:rgba(0,242,254,0.2)">${c.cat}</span>
+                            <span class="meta-tag" style="font-family:var(--font-mono);">${c.subject}</span>
+                            <span class="meta-tag">${c.diff}</span>
+                            <span style="font-size:12px; font-weight:600; color:var(--text-sub);"><i class='bx bx-user'></i> Contributor: <b>${c.creator}</b></span>
+                        </div>
+                        <h4 style="font-size:15px; margin-top:10px; font-weight:700; line-height:1.4;">${escapeStringOutputMarkup(c.q)}</h4>
+                        <p style="font-size:14px; color:var(--neon-blue); margin-top:6px; font-weight:600; font-family:var(--font-mono)">Key: ${escapeStringOutputMarkup(c.a)}</p>
+                    </div>
+                    <div class="list-actions">
+                        <button class="icon-trigger-btn btn-trash" title="Prune configuration from database context layer" onclick="executeSafeCardPruningArchitectureSequence(${c.id})">
+                            <i class='bx bx-trash'></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            target.innerHTML = `
+                <div class="form-canvas glass-panel">
+                    <h3 style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:16px;"><i class='bx bx-plus-circle' style="color:var(--neon-blue)"></i> Populate Flashcard Deck Framework</h3>
+                    <div class="form-grid">
+                        <div class="input-block">
+                            <label>Curriculum Category Track</label>
+                            <select id="cardInjectInputCategory" onchange="synchronizeDynamicFormSubjectSelectionDropBoxes()">
+                                ${categoryOptionsHTML}
+                            </select>
+                        </div>
+                        <div class="input-block">
+                            <label>Discipline Focal Sub-Node Target</label>
+                            <select id="cardInjectInputSubject"></select>
+                        </div>
+                        <div class="input-block">
+                            <label>Difficulty Threshold Weight Matrix</label>
+                            <select id="cardInjectInputDifficulty">
+                                <option value="Easy">Easy Level Metric</option>
+                                <option value="Medium" selected>Medium Level Matrix</option>
+                                <option value="Hard">Hard Level Core</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-block" style="margin-bottom:16px;">
+                        <label>Assessment Question Vector Text Context</label>
+                        <textarea id="cardInjectInputQuestion" style="height:72px;" placeholder="Isolate precise parameter guidelines context elements formulas..."></textarea>
+                    </div>
+                    <div class="input-block" style="margin-bottom:20px;">
+                        <label>Target Resolution Keys Matrix Correction Data</label>
+                        <input type="text" id="cardInjectInputAnswer" placeholder="Specify baseline validation answers values...">
+                    </div>
+                    <button class="action-btn" onclick="executeCommitNewFlashcardToGlobalSharedRegistryDataStack()">
+                        Register Memory Element to Matrix <i class='bx bx-layer-plus' ></i>
+                    </button>
+                </div>
+
+                <div class="glass-panel" style="padding:16px; margin-top:24px; margin-bottom:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:space-between;">
+                    <input type="text" id="sharedDeckSearchInputElement" placeholder="Filter central deck tracking metrics pools..." style="flex:1; max-width:400px; padding:10px 14px; border:1px solid var(--border); border-radius:10px; color:var(--text-main); background:var(--input-bg);" value="${activeClientSession.searchToken}" oninput="executeSearchFilterCardDeckMatrixCache()">
+                    <div style="font-size:12px; font-weight:700; color:var(--text-sub); font-family:var(--font-mono)">MATCHED SUBSETS: ${compiledFilteredSourceDeckArray.length} Tokens</div>
+                </div>
+
+                <div class="flex-list">${sharedDeckItemsListHTML || '<p style="color:var(--text-sub); padding:32px; font-weight:600; text-align:center;">No memory cards match searching filters.</p>'}</div>
+            `;
+            synchronizeDynamicFormSubjectSelectionDropBoxes();
+        }
+
+        function synchronizeDynamicFormSubjectSelectionDropBoxes() {
+            let catSelect = document.getElementById('cardInjectInputCategory');
+            let subSelect = document.getElementById('cardInjectInputSubject');
+            if(!catSelect || !subSelect) return;
+            let matchedList = systemState.curriculumRegistry[catSelect.value] || [];
+            subSelect.innerHTML = matchedList.map(s => `<option value="${escapeStringOutputMarkup(s)}">${s}</option>`).join('');
+        }
+
+        function executeCommitNewFlashcardToGlobalSharedRegistryDataStack() {
+            let cat = document.getElementById('cardInjectInputCategory').value;
+            let sub = document.getElementById('cardInjectInputSubject').value;
+            let diff = document.getElementById('cardInjectInputDifficulty').value;
+            let q = document.getElementById('cardInjectInputQuestion').value.trim();
+            let a = document.getElementById('cardInjectInputAnswer').value.trim();
+
+            if(!q || !a || !sub) return alert("Validation Check Failure: All context components must be populated.");
+
+            systemState.globalDeck.push({
+                id: Date.now(),
+                creator: activeClientSession.currentUser || "MagicSarap",
+                cat, subject: sub, q, a, diff
+            });
+            systemState.activityLogs.push({ text: `[ ${activeClientSession.currentUser} ] injected flashcard node into [ ${sub} ].`, time: new Date().toLocaleTimeString() });
+            
+            commitStatePersistenceSync();
+            spawnToastNotification("Element Saved", "Flashcard appended cleanly.", 'bxs-cloud-upload');
+            renderContributeCardsView(document.getElementById('workspaceRootHook'));
+        }
+
+        function executeSearchFilterCardDeckMatrixCache() {
+            activeClientSession.searchToken = document.getElementById('sharedDeckSearchInputElement').value;
+            renderContributeCardsView(document.getElementById('workspaceRootHook'));
+        }
+
+        function executeSafeCardPruningArchitectureSequence(cardId) {
+            if (confirm("Confirm structural card erasure from global persistence layers?")) {
+                systemState.globalDeck = systemState.globalDeck.filter(c => c.id !== cardId);
+                systemState.activityLogs.push({ text: `Flashcard token ID [ ${cardId} ] scrubbed.`, time: new Date().toLocaleTimeString() });
+                commitStatePersistenceSync();
+                spawnToastNotification("Node Pruned", "Card profile removed from database clusters.", 'bx-trash-alt');
+                renderContributeCardsView(document.getElementById('workspaceRootHook'));
+            }
+        }
+
+        function renderSchedulesView(target) {
+            let itemsHTML = systemState.schedules.map(s => `
+                <div class="list-card-item glass-panel" style="border-left:4px solid var(--neon-purple)">
+                    <div class="list-card-contents">
+                        <h4 style="font-size:16px; font-weight:800; margin-top:2px;">${escapeStringOutputMarkup(s.title)}</h4>
+                        <p style="font-size:13px; color:var(--text-sub); font-weight:600; margin-top:4px;"><i class='bx bx-time' ></i> Target Timeline Horizon: <b>${s.date}</b></p>
+                    </div>
+                    <button class="icon-trigger-btn btn-trash" onclick="executeRemoveScheduleMatrixNodeItem(${s.id})"><i class='bx bx-x' ></i></button>
+                </div>
+            `).join('');
+
+            target.innerHTML = `
+                <div class="form-canvas glass-panel">
+                    <h3 style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:16px;">Map Milestone Matrix Tracking Properties</h3>
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 20px;">
+                        <div class="input-block">
+                            <label>Target Project Milestone Definition Label</label>
+                            <input type="text" id="schedInputTitle" placeholder="e.g., Core Licensing Matrix Review Initialization Phase...">
+                        </div>
+                        <div class="input-block">
+                            <label>Execution Milestone Horizon Target Date</label>
+                            <input type="date" id="schedInputDate">
+                        </div>
+                    </div>
+                    <button class="action-btn" onclick="executeCommitNewScheduleMatrixNodeItem()">Register Milestone Block Matrix <i class='bx bx-calendar-plus' ></i></button>
+                </div>
+                <div class="flex-list" style="margin-top:24px;">${itemsHTML || '<p style="color:var(--text-sub); font-weight:600; padding:16px; text-align:center;">No targets defined.</p>'}</div>
+            `;
+        }
+
+        function executeCommitNewScheduleMatrixNodeItem() {
+            let title = document.getElementById('schedInputTitle').value.trim();
+            let date = document.getElementById('schedInputDate').value;
+            if(!title || !date) return alert("Validation Fault: Metric tracking parameters cannot be blank.");
+
+            systemState.schedules.push({ id: Date.now(), title, date });
+            systemState.activityLogs.push({ text: `Milestone [ ${title} ] added for ${date}.`, time: new Date().toLocaleTimeString() });
+            commitStatePersistenceSync();
+            renderSchedulesView(document.getElementById('workspaceRootHook'));
+        }
+
+        function executeRemoveScheduleMatrixNodeItem(id) {
+            systemState.schedules = systemState.schedules.filter(s => s.id !== id);
+            commitStatePersistenceSync();
+            renderSchedulesView(document.getElementById('workspaceRootHook'));
+        }
+
+        function renderNotesView(target) {
+            let notesCardsHTML = systemState.notes.map(n => `
+                <div class="glass-panel" style="padding:22px; position:relative;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; width:100%;">
+                        <div style="flex-grow:1; padding-right:40px;">
+                            <h4 style="font-size:16px; font-weight:800; letter-spacing:-0.2px;">${escapeStringOutputMarkup(n.title)}</h4>
+                            <span style="font-size:12px; color:var(--text-sub); font-weight:600;"><i class='bx bx-pencil' ></i> Synthesized By: <b>${n.author}</b> on ${n.date}</span>
+                        </div>
+                        <button class="icon-trigger-btn btn-trash" style="position:absolute; top:18px; right:18px;" onclick="executeDeleteNotebookEntryTokenRegistry(${n.id})"><i class='bx bx-trash' ></i></button>
+                    </div>
+                    <p style="font-size:14px; line-height:1.6; color:var(--text-sub); white-space:pre-wrap; background:rgba(0,0,0,0.04); padding:14px; border-radius:10px; border:1px solid var(--border); font-weight:500;">${escapeStringOutputMarkup(n.body)}</p>
+                </div>
+            `).join('');
+
+            target.innerHTML = `
+                <div class="form-canvas glass-panel">
+                    <h3 style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:16px;">Archive Synthesized Structural Concepts Overview</h3>
+                    <div class="input-block" style="margin-bottom:14px;"><label>Conceptual Focus Keyword Index Title</label><input type="text" id="noteInputTitle" placeholder="e.g., Schematic Diagram Bending Coefficients Formula Matrices..."></div>
+                    <div class="input-block" style="margin-bottom:20px;"><label>Architectural Summary Text Body Data</label><textarea id="noteInputBody" style="height:120px;" placeholder="Compile operational dataset parameters summary configurations blocks..."></textarea></div>
+                    <button class="action-btn" onclick="executeCommitNewNotebookEntryTokenRegistry()">Archive Note Entry to Matrix Vector <i class='bx bx-save' ></i></button>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; margin-top:24px;">${notesCardsHTML || '<p style="color:var(--text-sub); padding:16px; text-align:center; font-weight:600; grid-column:span 2;">Notebook directory buffer currently empty.</p>'}</div>
+            `;
+        }
+
+        function executeCommitNewNotebookEntryTokenRegistry() {
+            let title = document.getElementById('noteInputTitle').value.trim();
+            let body = document.getElementById('noteInputBody').value.trim();
+            if(!title || !body) return alert("Verification parameters failure: Notebook entries fields text required.");
+
+            systemState.notes.push({ id: Date.now(), author: activeClientSession.currentUser || "MagicSarap", title, body, date: new Date().toLocaleDateString() });
+            systemState.activityLogs.push({ text: `Note index [ ${title} ] logged into system central databases.`, time: new Date().toLocaleTimeString() });
+            commitStatePersistenceSync();
+            renderNotesView(document.getElementById('workspaceRootHook'));
+        }
+
+        function executeDeleteNotebookEntryTokenRegistry(id) {
+            if(confirm("Confirm deletion of note?")) {
+                systemState.notes = systemState.notes.filter(n => n.id !== id);
+                commitStatePersistenceSync();
+                renderNotesView(document.getElementById('workspaceRootHook'));
+            }
+        }
+
+        function renderAdminPanelWorkspaceView(target) {
+            let tableRowsHTML = Object.values(systemState.userProfiles).map(u => {
+                let count = systemState.globalDeck.filter(c => c.creator === u.username).length;
+                return `
+                    <tr>
+                        <td style="font-family:var(--font-mono); font-weight:700;">${u.username}</td>
+                        <td style="color:var(--neon-blue);">${u.streak} Days</td>
+                        <td>${u.completedFlipsCount} Reps</td>
+                        <td style="font-weight:800; font-family:var(--font-mono);">${count} Cards</td>
+                        <td><span style="font-size:12px; font-weight:800; color:var(--text-sub);">${u.role}</span></td>
+                    </tr>
+                `;
+            }).join('');
+
+            let announcementListHTML = systemState.announcements.map(a => `
+                <div class="activity-node" style="border-left-color:var(--neon-purple); margin-bottom:8px; background:rgba(0,0,0,0.02)">
+                    <div style="font-weight:700; color:var(--text-main);">${escapeStringOutputMarkup(a.body)}</div>
+                    <span style="font-size:11px;">Broadcaster identity: ${a.author} | ${a.date}</span>
+                </div>
+            `).join('');
+
+            let categoryRegistrySelectOptionsHTML = Object.keys(systemState.curriculumRegistry).map(c => `<option value="${c}">${c}</option>`).join('');
+
+            target.innerHTML = `
+                <div class="admin-dashboard-container">
+                    <div class="dash-grid">
+                        <div>
+                            <div class="glass-panel" style="padding:20px; margin-bottom:24px; overflow-x:auto;">
+                                <h3 style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px;"><i class='bx bxs-user-detail' style="color:var(--neon-blue)"></i> Open Console Tracking Profile Matrix</h3>
+                                <table class="system-matrix-table">
+                                    <thead>
+                                        <tr><th>User Handle</th><th>Active Streak</th><th>Cumulative SRM</th><th>Contributed Nodes</th><th>Console Level Privilege</th></tr>
+                                    </thead>
+                                    <tbody>${tableRowsHTML}</tbody>
+                                </table>
+                            </div>
+
+                            <div class="form-canvas glass-panel" style="margin-bottom:24px;">
+                                <h3 style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:16px;"><i class='bx bx-book-bookmark' style="color:var(--neon-purple)"></i> Inject Dynamic Curriculum Focus Discipline</h3>
+                                <div class="form-grid">
+                                    <div class="input-block">
+                                        <label>Core Cluster Category Cluster</label>
+                                        <select id="adminInputCurriculumCategory">${categoryRegistrySelectOptionsHTML}</select>
+                                    </div>
+                                    <div class="input-block">
+                                        <label>New Subject Discipline Title Mapping Node</label>
+                                        <input type="text" id="adminInputCurriculumSubjectTitle" placeholder="e.g., Advanced Power Distribution Frameworks...">
+                                    </div>
+                                </div>
+                                <button class="action-btn" style="margin-top:8px;" onclick="executeAdministrativeInjectCurriculumSubject()">
+                                    Map New Subject Lane <i class='bx bx-folder-plus'></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="right-sidebar-panel">
+                            <div class="widget-box glass-panel">
+                                <h3><i class='bx bxs-megaphone' style="color:var(--neon-purple)"></i> Broadcast System-Wide Alert Directives</h3>
+                                <textarea id="adminInputAnnouncementBroadcastBodyString" style="width:100%; height:72px; border:1px solid var(--border); border-radius:10px; color:var(--text-main); background:var(--input-bg); padding:12px; font-size:14px; margin-bottom:12px;" placeholder="Input target alert statement broadcast context data..."></textarea>
+                                <button class="action-btn" style="width:100%; justify-content:center;" onclick="executeAdministrativeAnnouncementBroadcastDispatchSequence()">Transmit Global Stream <i class='bx bx-broadcast' ></i></button>
+                            </div>
+
+                            <div class="widget-box glass-panel">
+                                <h3>Active Broadcast Streams Buffer</h3>
+                                <div style="margin-top:12px;">${announcementListHTML || '<p style="color:var(--text-sub); font-size:13px;">No alerts logged.</p>'}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function executeAdministrativeInjectCurriculumSubject() {
+            let category = document.getElementById('adminInputCurriculumCategory').value;
+            let subInput = document.getElementById('adminInputCurriculumSubjectTitle');
+            let val = subInput.value.trim();
+            if(!val) return alert("System Error: Discipline labels cannot parse empty matrices indices.");
+
+            if(!systemState.curriculumRegistry[category].includes(val)) {
+                systemState.curriculumRegistry[category].push(val);
+                systemState.activityLogs.push({ text: `Domain node [ ${val} ] registered inside [ ${category} ].`, time: new Date().toLocaleTimeString() });
+                commitStatePersistenceSync();
+                subInput.value = "";
+                renderAdminPanelWorkspaceView(document.getElementById('workspaceRootHook'));
+                spawnToastNotification("Registry Injected", "New subject classification created.", 'bxs-folder-plus');
+            }
+        }
+
+        function executeAdministrativeAnnouncementBroadcastDispatchSequence() {
+            let node = document.getElementById('adminInputAnnouncementBroadcastBodyString');
+            let val = node.value.trim();
+            if(!val) return alert("Context Null: Core broadcast components missing.");
+
+            systemState.announcements.push({ id: Date.now(), author: activeClientSession.currentUser, body: val, date: new Date().toLocaleDateString() });
+            systemState.activityLogs.push({ text: `Global system broadcast alert published structural: "${val}"`, time: new Date().toLocaleTimeString() });
+            commitStatePersistenceSync();
+            node.value = "";
+            renderAdminPanelWorkspaceView(document.getElementById('workspaceRootHook'));
+            spawnToastNotification("Directive Broadcasted", "Alert distributed across all nodes.", 'bx-broadcast');
+        }
+
+        /* --- System Peripheral Core Timers Engines --- */
+        function spawnToastNotification(heading, text, iconClass = 'bxs-info-circle') {
+            let container = document.getElementById('toast-boundary');
+            let node = document.createElement('div');
+            node.className = "toast-node";
+            node.innerHTML = `<i class='bx ${iconClass}'></i><div class="toast-msg-body"><h5>${heading}</h5><p>${text}</p></div>`;
+            container.appendChild(node);
+            setTimeout(() => node.classList.add('visible'), 30);
+            setTimeout(() => {
+                node.classList.remove('visible');
+                setTimeout(() => node.remove(), 300);
+            }, 3500);
+        }
+
+        function startGlobalSessionTrackingClock() {
+            setInterval(() => {
+                globalSessionTimerClock++;
+                let m = Math.floor(globalSessionTimerClock / 60).toString().padStart(2, '0');
+                let s = (globalSessionTimerClock % 60).toString().padStart(2, '0');
+                let el = document.getElementById('sessionTimerDisplayClock');
+                if(el) el.innerText = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function togglePomodoroEngine() {
+            let btn = document.getElementById('pomoTriggerBtn');
+            if(pomoState.intervalInstance) {
+                clearInterval(pomoState.intervalInstance);
+                pomoState.intervalInstance = null;
+                btn.innerHTML = "<i class='bx bx-play'></i>";
+                spawnToastNotification("Timer Suspended", "Neural processing clock set to pause state.", 'bx-pause-circle');
+            } else {
+                btn.innerHTML = "<i class='bx bx-pause'></i>";
+                spawnToastNotification("Clock Running", "Neural baseline interval metrics tracking active.", 'bx-play-circle');
+                pomoState.intervalInstance = setInterval(() => {
+                    if(pomoState.seconds === 0) {
+                        if(pomoState.minutes === 0) {
+                            executePomodoroIntervalBoundaryThresholdTriggerShiftRoutineAction();
+                            return;
+                        }
+                        pomoState.minutes--; pomoState.seconds = 59;
+                    } else {
+                        pomoState.seconds--;
+                    }
+                    updatePomodoroDisplayDigitsLayoutView();
+                }, 1000);
+            }
+        }
+
+        function executePomodoroIntervalBoundaryThresholdTriggerShiftRoutineAction() {
+            clearInterval(pomoState.intervalInstance); pomoState.intervalInstance = null;
+            document.getElementById('pomoTriggerBtn').innerHTML = "<i class='bx bx-play'></i>";
+            let lbl = document.getElementById('pomoLabel');
+            if(pomoState.activeMode === 'work') {
+                pomoState.activeMode = 'break'; pomoState.minutes = 5; pomoState.seconds = 0;
+                lbl.innerText = "COGNITIVE BREAK DOWNSHIFT"; alert("Interval Verified: Focus milestone hit. Divert neural assets to break layer states.");
+            } else {
+                pomoState.activeMode = 'work'; pomoState.minutes = 25; pomoState.seconds = 0;
+                lbl.innerText = "POMODORO RUN PATTERN"; alert("Break lifecycle absolute. Reactivate primary recall grids matrices pathways.");
+            }
+            updatePomodoroDisplayDigitsLayoutView();
+        }
+
+        function updatePomodoroDisplayDigitsLayoutView() {
+            let mins = pomoState.minutes.toString().padStart(2, '0');
+            let secs = pomoState.seconds.toString().padStart(2, '0');
+            document.getElementById('pomoDisplayClock').innerText = `${mins}:${secs}`;
+        }
+
+        function toggleAudioStream() {
+            let track = document.getElementById('audioRuntimeStream');
+            let ico = document.getElementById('audioTrackIco');
+            if(track.paused) {
+                track.play().catch(() => console.log("System bypass required for raw hardware media stream playback triggers."));
+                ico.className = "bx bx-volume-full"; ico.style.color = "var(--neon-blue)";
+            } else {
+                track.pause(); ico.className = "bx bx-volume-mute"; ico.style.color = "var(--text-sub)";
+            }
+        }
+
+        function initializeThemeStateEngine() {
+            let active = localStorage.getItem('LMP_THEME_CONFIG_SELECTION') || 'dark';
+            document.body.className = `${active}-mode`;
+            document.getElementById('themeToggleIco').className = active === 'light' ? "bx bxs-sun" : "bx bxs-moon";
+            document.getElementById('themeToggleLbl').innerText = active === 'light' ? "Dark Framework Mode" : "Light Framework";
+        }
+
+        function toggleThemeConfiguration() {
+            let isLight = document.body.classList.contains('light-mode');
+            let targetMode = isLight ? 'dark' : 'light';
+            localStorage.setItem('LMP_THEME_CONFIG_SELECTION', targetMode);
+            initializeThemeStateEngine();
+        }
+
+        window.addEventListener('keydown', function(e) {
+            if(activeClientSession.activeWorkspace !== 'arena') return;
+            if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+            if(e.code === 'Space') { e.preventDefault(); executeCardViewportRotationFlipTrigger(); }
+            else if(e.code === 'ArrowRight') { e.preventDefault(); shiftManualArenaPointerPointerValue(1); }
+            else if(e.code === 'ArrowLeft') { e.preventDefault(); shiftManualArenaPointerPointerValue(-1); }
+        });
+
+        function escapeStringOutputMarkup(str) {
+            if(!str) return "";
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
